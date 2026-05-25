@@ -4,6 +4,7 @@ public class BallRespawn : MonoBehaviour
 {
     public Transform ball;
     public Vector3 spawnPosition = new Vector3(0, 2, 0);
+    public BallLauncher launcher;
 
     void OnTriggerEnter(Collider other)
     {
@@ -13,6 +14,7 @@ public class BallRespawn : MonoBehaviour
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             other.transform.position = spawnPosition;
+            launcher.ResetLauncher();
         }
     }
 }
